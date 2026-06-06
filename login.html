@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="login-layout">
+    <section class="login-hero">
+        <div class="hero-banner">
+            <span class="hero-badge">Finance & Banking System</span>
+            <h1>Smart Banking.
+                <mark>Secure Future.</mark>
+            </h1>
+            <p>A unified platform for Fraud Detection, Expense Tracking & Loan Eligibility Prediction built for secure and smarter banking.</p>
+
+            <div class="hero-cards">
+                <article class="hero-card hero-card--fraud">
+                    <h3>Fraud Detection</h3>
+                    <p>Safe transactions always protected.</p>
+                </article>
+                <article class="hero-card hero-card--expense">
+                    <h3>Expense Tracking</h3>
+                    <p>Track, analyze, save smartly.</p>
+                </article>
+                <article class="hero-card hero-card--loan">
+                    <h3>Loan Eligibility</h3>
+                    <p>Predict, plan, achieve more.</p>
+                </article>
+            </div>
+
+            <div class="hero-footer">
+                <span>Secure</span>
+                <span>Smart Analytics</span>
+                <span>Data Protection</span>
+                <span>Real-Time Insights</span>
+            </div>
+        </div>
+    </section>
+
+    <aside class="login-panel">
+        <div class="panel-card">
+            <div class="panel-head">
+                <img src="/static/images/loan-illustration.svg" alt="Secure Banking" class="panel-icon">
+                <div>
+                    <p class="panel-eyebrow">Welcome to</p>
+                    <h2>Secure Banking</h2>
+                </div>
+            </div>
+
+            <p class="panel-copy">Safe Banking, Trusted Always. Sign in to access your secure dashboard, fraud alerts, and financial insights.</p>
+
+            <form method="post" class="panel-form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <label for="id_username">Username</label>
+                {{ form.username }}
+
+                <label for="id_password">Password</label>
+                {{ form.password }}
+
+                <button type="submit">Touch to Access Banking</button>
+            </form>
+
+            <div class="panel-scan">
+                <span>OR</span>
+                <button class="scan-button" type="button">Scan to Login</button>
+            </div>
+
+            <div class="panel-signature">
+                <div><strong>Bank Grade</strong><span>Security</span></div>
+                <div><strong>24/7</strong><span>Monitoring</span></div>
+                <div><strong>Encrypted</strong><span>Transactions</span></div>
+                <div><strong>Your Privacy</strong><span>Assured</span></div>
+            </div>
+
+            <p class="panel-footer">Don't have an account? <a href="/signup/">Create one now</a></p>
+        </div>
+    </aside>
+</div>
+{% endblock %}

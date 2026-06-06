@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-form">
+        <h2>Signup</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div>
+                <label for="id_username">Username</label>
+                {{ form.username }}
+            </div>
+            <div>
+                <label for="id_password1">Password</label>
+                {{ form.password1 }}
+            </div>
+            <div>
+                <label for="id_password2">Confirm Password</label>
+                {{ form.password2 }}
+            </div>
+            <button type="submit">Signup</button>
+        </form>
+
+        <p>Already have an account? <a href="/login/">Login here</a></p>
+    </div>
+
+    <div class="auth-image">
+        <img src="/static/images/login-side.jpg" alt="Bank login illustration">
+        <div style="text-align:center;margin-top:10px;color:#555;font-size:14px">Bank login illustration</div>
+    </div>
+</div>
+{% endblock %}

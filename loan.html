@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="loan-layout">
+    <section class="section loan-section">
+        <div class="loan-heading">
+            <span class="loan-eyebrow">Loan Eligibility Prediction</span>
+            <h2>Check your loan eligibility status instantly</h2>
+            <p>Evaluate customer credit readiness before approving loans. This tool uses income, existing liabilities, and asset ownership to assess bank lending risk and borrower eligibility.</p>
+        </div>
+
+        <form class="loan-form">
+            <input type="number" placeholder="Monthly Income">
+            <input type="number" placeholder="Active Loans">
+            <input type="number" placeholder="Loans Cleared">
+            <input type="number" placeholder="Ongoing Loans">
+            <input type="number" placeholder="Registered Land in Sq.ft">
+            <button>Check Eligibility</button>
+        </form>
+
+        <div class="criteria loan-criteria">
+            <h3>Eligibility Conditions</h3>
+            <ul>
+                <li>Income above ₹10,000</li>
+                <li>Track active and cleared loans</li>
+                <li>Land ownership above 250 sq.ft</li>
+            </ul>
+        </div>
+    </section>
+
+    <aside class="loan-side">
+        <div class="loan-image-panel">
+            <img src="/static/images/loan-page.png" alt="Loan eligibility illustration" onerror="this.onerror=null;this.src='/static/images/loan-illustration.svg'">
+        </div>
+    </aside>
+</div>
+{% endblock %}

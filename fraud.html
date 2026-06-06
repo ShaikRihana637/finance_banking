@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="fraud-layout">
+    <div class="section fraud-section">
+        <div class="fraud-heading">
+            <span class="fraud-eyebrow">Fraud Detection</span>
+            <h2>AI-powered security that identifies suspicious activity in real-time.</h2>
+            <p>Protect your banking customers from phishing, scam calls, and suspicious payment requests. This module helps detect financial fraud patterns that target account details and transaction approvals.</p>
+        </div>
+
+        <form class="fraud-form">
+            <textarea placeholder="Paste SMS, call details, or suspicious link"></textarea>
+            <button type="button">Check Fraud</button>
+        </form>
+
+        <div class="info-box fraud-info">
+            <h3>Detection Types</h3>
+            <ul>
+                <li>Spam SMS Detection</li>
+                <li>Fake Call Detection</li>
+                <li>Fraud Link Detection</li>
+            </ul>
+        </div>
+    </div>
+
+    <aside class="fraud-side">
+        <div class="fraud-image-panel">
+            <img src="/static/images/fraud-page.png" alt="">
+        </div>
+    </aside>
+</div>
+{% endblock %}
+

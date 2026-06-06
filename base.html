@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Finance & Banking Portal</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav>
+        <h1>Finance & Banking Portal</h1>
+        <ul>
+            {% if request.user.is_authenticated %}
+                <li><a href="/home/">Home</a></li>
+                <li><a href="/fraud/">Fraud Detection</a></li>
+                <li><a href="/expense/">Expense Tracking</a></li>
+                <li><a href="/loan/">Loan Eligibility</a></li>
+                <li>
+                    <div class="user-menu">
+                        <button>👤</button>
+                        <div class="dropdown-content">
+                            <a href="/home/">Profile</a>
+                            <a href="/logout/">Logout</a>
+                        </div>
+                    </div>
+                </li>
+            {% else %}
+                <li><a href="/login/">Login</a></li>
+                <li><a href="/signup/">Signup</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            <div class="message-container">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

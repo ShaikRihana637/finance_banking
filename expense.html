@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="expense-layout">
+    <section class="section expense-section">
+        <div class="expense-heading">
+            <span class="expense-eyebrow">Expense Tracking</span>
+            <h2>Track. Categorize. Analyze. Take control of your spending.</h2>
+            <p>Monitor your monthly cash flow, credit payments, and savings goals like a bank relationship manager. Accurate expense analysis helps maintain financial discipline and avoid overdraft risks.</p>
+        </div>
+
+        <form method="post" class="expense-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="income">Monthly Income</label>
+                <input type="number" step="0.01" id="income" name="income" value="{{ income_value }}" placeholder="Monthly Income">
+            </div>
+            <div class="form-group">
+                <label for="expenses">Total Expenses</label>
+                <input type="number" step="0.01" id="expenses" name="expenses" value="{{ expense_value }}" placeholder="Total Expenses">
+            </div>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if warning %}
+            <div class="info-box warning-box">
+                <strong>{{ warning }}</strong>
+            </div>
+        {% endif %}
+
+        <div class="summary expense-summary">
+            <div class="summary-card">
+                <h3>Total Spending</h3>
+                <p>₹ {{ total_spending|floatformat:2 }}</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Savings</h3>
+                <p>₹ {{ total_savings|floatformat:2 }}</p>
+            </div>
+        </div>
+    </section>
+
+    <aside class="expense-side">
+        <div class="expense-image-panel">
+            <img src="/static/images/expense-page.png" alt="Expense tracking illustration" onerror="this.onerror=null;this.src='/static/images/expense-illustration.svg'">
+        </div>
+    </aside>
+</div>
+{% endblock %}

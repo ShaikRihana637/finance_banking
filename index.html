@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-section">
+    <div class="hero">
+        <h2>Smart Finance & Banking System</h2>
+        <p>Secure banking solutions with fraud detection, expense tracking, and loan eligibility prediction.</p>
+
+        <div class="cards">
+            <a href="/fraud/" class="card fraud">
+                <h3>Fraud Detection</h3>
+                <p>Detect spam SMS, fake calls, and fraud links instantly.</p>
+            </a>
+
+            <a href="/expense/" class="card expense">
+                <h3>Expense Tracking</h3>
+                <p>Monitor spending, savings, and monthly expenditures.</p>
+            </a>
+
+            <a href="/loan/" class="card loan">
+                <h3>Loan Eligibility</h3>
+                <p>Predict loan eligibility based on income and assets.</p>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
